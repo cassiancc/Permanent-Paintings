@@ -62,28 +62,18 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("deps.fabric_api").get()}")
+	// Asphodel API
 	implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel")}+${property("deps.minecraft")}"){
-		exclude("net.fabricmc")
-	}
-	include("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel")}+${property("deps.minecraft")}"){
 		exclude("net.fabricmc")
 	}
 	// Mod Menu
 	localRuntime("maven.modrinth:modmenu:${property("deps.modmenu")}")
 
-	// Configs
-	implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-	include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
-	// McQoy
-	localRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}")
-	localRuntime("maven.modrinth:mcqoy:${property("deps.mcqoy")}")
-
 	// RRV
-	compileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}+26.3-pre-1") {
+	compileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}+26.4-rc-1") {
 		isTransitive = false
 	}
-	localRuntime("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}+26.3-pre-1") {
+	localRuntime("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}+26.4-rc-1") {
 		isTransitive = false
 	}
 
@@ -173,7 +163,7 @@ publishMods {
 		accessToken = env.MODRINTH_API_KEY.orNull()
 		minecraftVersions.add(property("deps.minecraft").toString())
 		minecraftVersions.addAll(additionalVersions)
-		optional("mcqoy")
+		requires("asphodel-api")
 		optional("rrv")
 		environment = SERVER_ONLY_CLIENT_OPTIONAL
 	}
@@ -185,7 +175,7 @@ publishMods {
 		accessToken = env.CURSEFORGE_API_KEY.orNull()
 		minecraftVersions.add(property("deps.minecraft").toString())
 		minecraftVersions.addAll(additionalVersions)
-		optional("mcqoy")
+		requires("asphodel-api")
 		optional("rrv")
 		client=true
 		server=true

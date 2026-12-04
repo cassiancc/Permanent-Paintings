@@ -1,2 +1,4 @@
-- Now depends on Asphodel API (bundled) rather than MRU.
-- Fixed crash with Reliable Recipes.
+### Changed
+- Asphodel API is no longer bundled.
+- Support for 26.4.
+- Added comments to config file.

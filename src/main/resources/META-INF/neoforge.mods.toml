@@ -14,14 +14,14 @@ asphodel="cc.cassian.paintings.PermanentPaintings"
 [[dependencies.permanent_paintings]]
 modId="neoforge"
 type="required"
-versionRange="[26.3, 26.4]"
+versionRange="[26.2, 27.1]"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.permanent_paintings]]
 modId="minecraft"
 type="required"
-versionRange="[26.3, 26.4]"
+versionRange="[26.2, 27.1]"
 ordering="NONE"
 side="BOTH"
 
